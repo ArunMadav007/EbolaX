@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EbolaX | Clinical Risk Intelligence</title>
+    <meta name="description" content="Clinical risk assessment platform designed to predict the likelihood of Ebola Virus Disease using hematological parameters.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="background-effects">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <nav class="navbar glass-effect">
+        <div class="nav-container">
+            <div class="logo" onclick="app.navigate('home')">
+                <span class="logo-icon">🩸</span> Ebola<span class="highlight">X</span>
+            </div>
+            <div class="nav-links">
+                <button class="nav-btn" onclick="app.navigate('home')">Home</button>
+                <button class="nav-btn primary" onclick="app.navigate('assessment')">Start Assessment</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Home Page -->
+        <section id="home" class="page active">
+            <div class="hero-content">
+                <div class="badge">Clinical Intelligence System</div>
+                <h1 class="hero-title">Early Detection Through <span class="gradient-text">Blood Pathology</span></h1>
+                <p class="hero-subtitle">
+                    A web-based clinical risk assessment platform designed to predict the likelihood of Ebola Virus Disease using hematological and biochemical parameters extracted from a standard blood test report.
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-large btn-glow" onclick="app.navigate('assessment')">
+                        Begin Risk Assessment ➔
+                    </button>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-card glass-effect">
+                        <div class="feature-icon">🔍</div>
+                        <h3>Blood-Based Screening</h3>
+                        <p>Analyzes standard pathology parameters (Platelets, WBC, AST) rather than relying solely on non-specific early symptoms.</p>
+                    </div>
+                    <div class="feature-card glass-effect">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Instant Decision Engine</h3>
+                        <p>Immediate risk classification powered by a clinical rule-based decision algorithm scoring system.</p>
+                    </div>
+                    <div class="feature-card glass-effect">
+                        <div class="feature-icon">🔒</div>
+                        <h3>Privacy First</h3>
+                        <p>100% secure processing. No personal identifiers collected or stored. Data is analyzed locally in your browser.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment Form Page -->
+        <section id="assessment" class="page">
+            <div class="form-container glass-effect">
+                <div class="form-header">
+                    <h2>Enter Laboratory Parameters</h2>
+                    <p>Please enter the values exactly as they appear on the blood test report.</p>
+                </div>
+                
+                <form id="screening-form" onsubmit="app.calculateRisk(event)">
+                    <div class="input-grid">
+                        <div class="input-group full-width">
+                            <label for="temp">Body Temperature (°C)</label>
+                            <input type="number" id="temp" step="0.1" required placeholder="e.g. 39.5">
+                            <span class="help-text">Normal Range: 36.0 – 37.5°C | Indicator: ≥ 39°C</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="platelets">Platelet Count (per µL)</label>
+                            <input type="number" id="platelets" required placeholder="e.g. 80000">
+                            <span class="help-text">Normal Range: 150k – 400k | Indicator: < 100k ⚠️</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="wbc">White Blood Cells (per µL)</label>
+                            <input type="number" id="wbc" required placeholder="e.g. 3500">
+                            <span class="help-text">Normal Range: 4000 – 11000 | Indicator: < 4000</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="ast">AST (SGOT) (U/L)</label>
+                            <input type="number" id="ast" required placeholder="e.g. 120">
+                            <span class="help-text">Normal Range: < 40 U/L | Indicator: > 100</span>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="creatinine">Creatinine (mg/dL)</label>
+                            <input type="number" id="creatinine" step="0.01" required placeholder="e.g. 1.8">
+                            <span class="help-text">Normal Range: 0.6 – 1.2 mg/dL | Indicator: > 1.5</span>
+                        </div>
+                    </div>
+                    
+                    <div class="disclaimer-box warning">
+                        <div class="disclaimer-icon">⚠️</div>
+                        <div class="disclaimer-text">
+                            <strong>Limitation:</strong> This is a screening tool, not a diagnostic system. It cannot replace PCR/ELISA laboratory confirmation and depends on the accuracy of user input.
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-large btn-glow full-width">Analyze Patient Data</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Results Page -->
+        <section id="result" class="page">
+            <div class="result-container glass-effect">
+                <div class="result-header">
+                    <h2>Risk Intelligence Report</h2>
+                    <button class="btn btn-secondary" onclick="app.navigate('assessment')">← New Assessment</button>
+                </div>
+                
+                <div id="risk-card" class="risk-card">
+                    <!-- Dynamic Content Injected Here -->
+                </div>
+                
+                <div class="result-details">
+                    <div id="abnormalities-list" class="abnormalities-list">
+                        <!-- Dynamic Content Injected Here -->
+                    </div>
+                    
+                    <div class="clinical-summary glass-effect">
+                        <p id="clinical-summary-text"></p>
+                    </div>
+                </div>
+
+                <div class="justification-note">
+                    <p><em>“The system identifies disease risk based on hematological abnormalities rather than direct viral detection, enabling early-stage screening.”</em></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
