@@ -1,5 +1,5 @@
 const app = {
-    navigate: function(pageId) {
+    navigate: function (pageId) {
         document.querySelectorAll('.page').forEach(page => {
             page.classList.remove('active');
         });
@@ -7,9 +7,9 @@ const app = {
         window.scrollTo(0, 0);
     },
 
-    calculateRisk: async function(event) {
+    calculateRisk: async function (event) {
         event.preventDefault();
-        
+
         const submitBtn = event.target.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerText;
         submitBtn.innerText = 'Analyzing with MATLAB AI...';
@@ -28,9 +28,9 @@ const app = {
             // Determine API URL based on where the site is hosted
             // If running locally (or directly from file), use localhost. Otherwise, use public server.
             const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.hostname === '';
-            const apiUrl = isLocal 
-                ? 'http://localhost:5000/predict' 
-                : 'https://YOUR_BACKEND_NAME.onrender.com/predict'; // You will replace this later!
+            const apiUrl = isLocal
+                ? 'http://localhost:5000/predict'
+                : 'https://ebolax-backend.onrender.com/predict'; // You will replace this later!
 
             // Live AI Server Integration
             const response = await fetch(apiUrl, {
@@ -46,7 +46,7 @@ const app = {
             }
 
             const result = await response.json();
-            
+
             if (result.success) {
                 this.renderResult(payload, result.is_ebola, result.risk_probability);
             } else {
@@ -62,7 +62,7 @@ const app = {
         }
     },
 
-    renderResult: function(payload, isEbola, probability) {
+    renderResult: function (payload, isEbola, probability) {
         const riskCard = document.getElementById('risk-card');
         const abnList = document.getElementById('abnormalities-list');
         const summaryText = document.getElementById('clinical-summary-text');
